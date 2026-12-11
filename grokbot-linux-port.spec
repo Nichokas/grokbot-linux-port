@@ -11,7 +11,7 @@
 # `rpkg srpm`, which expects this spec at the repository root.
 
 Name:           grokbot-linux-port
-Version:        1.10.2
+Version:        1.11.1
 Release:        1%{?dist}
 Summary:        Grok Bot desktop agent (repacked from the official Linux .deb)
 
@@ -91,12 +91,12 @@ exit 1
 %ifarch aarch64
 rm -rf %{payload_dir}
 tar -xf %{SOURCE1}
-echo "3273be90537ba7126419f63a1ddf7c6ae2c5a0cfd1c01869883901a11fccdc9d  %{_sourcedir}/Grok_Bot_1.10.2_linux_arm64.tar.gz" | sha256sum -c -
+echo "560133aba85f046f4aed1ac33c32a97af939bb9d7afa291cc4e6c0ee7a54f928  %{_sourcedir}/Grok_Bot_1.11.1_linux_arm64.tar.gz" | sha256sum -c -
 cd %{payload_dir}
 %else
 rm -rf %{payload_dir}
 tar -xf %{SOURCE0}
-echo "33f0eba9b776056b150e6455e7e955296143172726cc105a403dff35b30495a9  %{_sourcedir}/Grok_Bot_1.10.2_linux_x64.tar.gz" | sha256sum -c -
+echo "7d2fd7a807fb68dd2a76b53f500a98dbbabfcd525c86483ac72310954e4ac760  %{_sourcedir}/Grok_Bot_1.11.1_linux_x64.tar.gz" | sha256sum -c -
 cd %{payload_dir}
 %endif
 
@@ -174,6 +174,9 @@ fi
 %{_bindir}/grokbot
 
 %changelog
+* Fri Dec 11 2026 Nichokas <nichokas@users.noreply.github.com> - 1.11.1-1
+- Sync with upstream release v1.11.1 (x64 sha256 7d2fd7a807fb68dd2a76b53f500a98dbbabfcd525c86483ac72310954e4ac760) (arm64 sha256 560133aba85f046f4aed1ac33c32a97af939bb9d7afa291cc4e6c0ee7a54f928).
+
 * Thu Dec 10 2026 Nichokas <nichokas@users.noreply.github.com> - 1.10.2-1
 - Sync with upstream release v1.10.2 (x64 sha256 33f0eba9b776056b150e6455e7e955296143172726cc105a403dff35b30495a9) (arm64 sha256 3273be90537ba7126419f63a1ddf7c6ae2c5a0cfd1c01869883901a11fccdc9d).
 
